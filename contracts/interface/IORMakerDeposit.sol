@@ -139,20 +139,22 @@ interface IORMakerDeposit {
 
     function checkChallenge(uint64 sourceChainId, bytes32 sourceTxHash, address[] calldata challengers) external;
 
-    // function verifyChallengeSource(
-    //     address spvAddress,
-    //     address challenger,
-    //     bytes calldata proof,
-    //     IORChallengeSpv.VerifyInfo calldata verifyInfo,
-    //     bytes calldata rawDatas
-    // ) external;
+    function verifyChallengeSource(
+        address challenger,
+        address spvAddress,
+        uint64 sourceChainId,
+        bytes calldata proof,
+        bytes calldata rawDatas,
+        bytes calldata rlpRuleBytes
+    ) external;
 
-    // function verifyChallengeDest(
-    //     address challenger,
-    //     uint64 sourceChainId,
-    //     bytes32 sourceTxHash,
-    //     bytes calldata proof,
-    //     uint256[] calldata verifiedData0,
-    //     bytes calldata rawDatas
-    // ) external;
+    function verifyChallengeDest(
+        address challenger,
+        address spvAddress,
+        uint64 sourceChainId,
+        bytes32 sourceTxHash,
+        bytes calldata proof,
+        verifiedDataInfo calldata verifiedSourceTxData,
+        bytes calldata rawDatas
+    ) external;
 }
